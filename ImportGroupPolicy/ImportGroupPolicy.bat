@@ -1,0 +1,1 @@
+LGPO.exe /m ".\Registry.pol"
