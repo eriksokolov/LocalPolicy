@@ -1,1 +1,5 @@
-LGPO.exe /m ".\Registry.pol"
+@echo off
+
+for %%F in (*.pol) do LGPO.exe /m "%%F"
+
+pause
