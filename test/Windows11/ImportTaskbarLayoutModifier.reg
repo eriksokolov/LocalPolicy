@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Explorer]
+"LockedStartLayout"=dword:00000001
+"StartLayoutFile"="C:\\Users\\Public\\TaskbarLayoutModifier.xml"
+"ReapplyStartLayoutEveryLogon"=-
