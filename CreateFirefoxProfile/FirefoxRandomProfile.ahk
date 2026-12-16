@@ -1,13 +1,13 @@
 #Requires AutoHotkey v2.0
 
-
+;WindowsRun
 Send "#r"
 Sleep 500
 SendText "firefox.exe -p"
 Send "{Enter}"
 Sleep 2000
 
-
+;Create Profile inside FirefoxProfileManager
 Send "+{Tab 3}"
 Sleep 1000
 Send "{Enter}"
@@ -29,5 +29,5 @@ Loop(2){
 Send "{Enter}"
 Sleep 5000
 
-
+;Open m365 admin center
 Run 'firefox.exe -new-tab "https://admin.microsoft.com"'
