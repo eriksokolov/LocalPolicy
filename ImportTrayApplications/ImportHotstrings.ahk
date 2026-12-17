@@ -6,7 +6,8 @@
 
 ::leiderkonnteichdichtel::
 (
-  Leider konnte ich dich telefonisch nicht erreichen. Wann wärst du wieder telefonisch erreichbar?
+  Leider konnte ich dich telefonisch nicht erreichen.
+  Wann wärst du wieder telefonisch erreichbar?
 )
 
 ::erl::
