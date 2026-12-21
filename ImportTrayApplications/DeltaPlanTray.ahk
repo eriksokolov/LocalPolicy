@@ -20,7 +20,6 @@ OpenDirectory(*) {
   Run(A_MyDocuments "\AutoHotkey\")
 }
 
-
 OpenFirefox(*) {
   #Requires AutoHotkey v2.0
 
