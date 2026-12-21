@@ -1,21 +1,24 @@
 
 #Requires AutoHotkey v2.0
 
-;WindowsRun
+; WindowsRun
 Send "#r"
 Sleep 500
 SendText "firefox.exe -p"
 Send "{Enter}"
 Sleep 2000
 
-; if process is firefox
-;Create Profile inside FirefoxProfileManager
+
+; Create Profile inside FirefoxProfileManager
 Send "+{Tab 3}"
 Sleep 1000
-Send "{Enter}"
-;if process is firefox
+if ProcessExist("firefox.exe"){
+    Send "{Enter}"
+}
 Sleep 1000
-Send "{Enter}"
+if ProcessExist("firefox.exe"){
+    Send "{Enter}"
+}
 value := Random(0, 32767)
 Send value
 Sleep 1000
@@ -23,16 +26,18 @@ Loop(3){
     Send "{Tab}"
     Sleep 222
 }
-;if process if firefox
-Send "{Enter}"
+if ProcessExist("firefox.exe"){
+    Send "{Enter}"
+}
 Sleep 1000
 Loop(2){
     Send "+{Tab}"
     Sleep 222
 }
-if ProcessExist("firefox.exe")
+if ProcessExist("firefox.exe"){
     Send "{Enter}"
+}
 Sleep 5000
 
-;Open m365 admin center
+; Open m365 admin center
 Run 'firefox.exe -new-tab "https://admin.microsoft.com"'
