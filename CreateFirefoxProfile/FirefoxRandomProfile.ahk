@@ -20,7 +20,9 @@ if WinActive("ahk_exe firefox.exe"){
     Send "{Enter}"
 }
 value := Random(0, 32767)
-Send value
+if WinActive("ahk_exe firefox.exe"){
+    Send value
+}
 Sleep 1000
 Loop(3){
     Send "{Tab}"
