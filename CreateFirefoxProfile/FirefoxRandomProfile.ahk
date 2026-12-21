@@ -12,11 +12,11 @@ Sleep 2000
 ; Create Profile inside FirefoxProfileManager
 Send "+{Tab 3}"
 Sleep 1000
-if ProcessExist("firefox.exe"){
+if WinActive("ahk_exe firefox.exe"){
     Send "{Enter}"
 }
 Sleep 1000
-if ProcessExist("firefox.exe"){
+if WinActive("ahk_exe firefox.exe"){
     Send "{Enter}"
 }
 value := Random(0, 32767)
@@ -26,7 +26,7 @@ Loop(3){
     Send "{Tab}"
     Sleep 222
 }
-if ProcessExist("firefox.exe"){
+if WinActive("ahk_exe firefox.exe"){
     Send "{Enter}"
 }
 Sleep 1000
@@ -34,7 +34,7 @@ Loop(2){
     Send "+{Tab}"
     Sleep 222
 }
-if ProcessExist("firefox.exe"){
+if WinActive("ahk_exe firefox.exe"){
     Send "{Enter}"
 }
 Sleep 5000
