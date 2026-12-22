@@ -52,7 +52,7 @@ OpenFirefox(*) {
     value := Random(0, 32767)
     SendFirefox(value)
 
-    Sleep(1000)
+    Sleep(2000)
 
     ; Navigate through profile manager
     Loop 3 {
