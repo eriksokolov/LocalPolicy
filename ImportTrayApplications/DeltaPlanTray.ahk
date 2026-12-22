@@ -1,4 +1,5 @@
 ﻿#Requires AutoHotkey v2.0
+#SingleInstance Force
 
 Persistent()
 TraySetIcon("C:\Windows\System32\imageres.dll", 102)
