@@ -20,48 +20,60 @@ OpenDirectory(*) {
   Run(A_MyDocuments "\AutoHotkey\")
 }
 
+
+SendFirefox(value) {
+    if WinActive("ahk_exe firefox.exe") {
+        Send(value)
+    }
+}
+
 OpenFirefox(*) {
-  #Requires AutoHotkey v2.0
+    ; Open Firefox Profile Manager
+    Run('firefox.exe -P')
 
-  ; WindowsRun
-  Send "#r"
-  Sleep 500
-  SendText "firefox.exe -p"
-  Send "{Enter}"
-  Sleep 2000
+    ; Wait for Profile Manager
+    if WinWaitActive("ahk_exe firefox.exe",, 10) {
+        Sleep(1000)
 
-  ; Create Profile inside FirefoxProfileManager
-  Send "+{Tab 3}"
-  Sleep 1000
-  if WinActive("ahk_exe firefox.exe") {
-    Send "{Enter}"
-  }
-  Sleep 1000
-  if WinActive("ahk_exe firefox.exe") {
-    Send "{Enter}"
-  }
-  value := Random(0, 32767)
-  if WinActive("ahk_exe firefox.exe") {
-    Send value
-  }
-  Sleep 1000
-  Loop(3) {
-    Send "{Tab}"
-    Sleep 222
-  }
-  if WinActive("ahk_exe firefox.exe") {
-    Send "{Enter}"
-  }
-  Sleep 1000
-  Loop(2) {
-    Send "+{Tab}"
-    Sleep 222
-  }
-  if WinActive("ahk_exe firefox.exe") {
-    Send "{Enter}"
-  }
-  Sleep 5000
+        ; Navigate to profile creation
+        Send("+{Tab 3}")
+        Sleep(1000)
+        Send("{Enter}")
+    }
 
-  ; Open m365 admin center
-  Run 'firefox.exe -new-tab "https://admin.microsoft.com"'
+    Sleep(1000)
+    SendFirefox("{Enter}")
+
+    Sleep(1000)
+    SendFirefox("{Enter}")
+
+    ; Generate random profile name
+    value := Random(0, 32767)
+    SendFirefox(value)
+
+    Sleep(1000)
+
+    ; Navigate through profile manager
+    Loop 3 {
+        SendFirefox("{Tab}")
+        Sleep(222)
+    }
+
+    SendFirefox("{Enter}")
+
+    Sleep(1000)
+
+    Loop 2 {
+        SendFirefox("+{Tab}")
+        Sleep(222)
+    }
+
+    SendFirefox("{Enter}")
+
+    Sleep(5000)
+
+    ; Open Microsoft 365 Admin Center
+    if WinActive("ahk_exe firefox.exe") {
+        Run('firefox.exe -new-tab "https://admin.microsoft.com"')
+    }
 }
