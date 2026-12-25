@@ -12,6 +12,8 @@ A_TrayMenu.Add()
 A_TrayMenu.Add("Generate random number", GenerateRandom)
 A_TrayMenu.Add()
 A_TrayMenu.Add("Open Firefox Profile", OpenFirefox)
+A_TrayMenu.Add()
+A_TrayMenu.Add("Open Firefox Profile", OpenBriefing)
 
 GenerateRandom(*) {
   A_Clipboard := Random(0, 32767)
@@ -76,5 +78,12 @@ OpenFirefox(*) {
     ; Open Microsoft 365 Admin Center
     if WinActive("ahk_exe firefox.exe") {
         Run('firefox.exe -new-tab "https://admin.microsoft.com"')
+    }
+
+    OpenBriefing(*) {
+      Run "https://borncity.com/blog/"
+      Run "https://winfuture.de/"
+      Run "https://www.heise.de/"
+      Run "https://www.reddit.com/r/dfir/"
     }
 }
