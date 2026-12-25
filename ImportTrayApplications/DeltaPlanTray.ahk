@@ -79,6 +79,7 @@ OpenFirefox(*) {
     if WinActive("ahk_exe firefox.exe") {
         Run('firefox.exe -new-tab "https://admin.microsoft.com"')
     }
+}
 
     OpenBriefing(*) {
       Run "https://borncity.com/blog/"
