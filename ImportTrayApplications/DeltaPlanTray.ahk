@@ -81,10 +81,10 @@ OpenFirefox(*) {
     }
 }
 
-    OpenBriefing(*) {
-      Run "https://borncity.com/blog/"
-      Run "https://winfuture.de/"
-      Run "https://www.heise.de/"
-      Run "https://www.reddit.com/r/dfir/"
-    }
+
+OpenBriefing(*) {
+  Run "https://borncity.com/blog/"
+  Run "https://winfuture.de/"
+  Run "https://www.heise.de/"
+  Run "https://www.reddit.com/r/dfir/"
 }
