@@ -13,7 +13,7 @@ A_TrayMenu.Add("Generate random number", GenerateRandom)
 A_TrayMenu.Add()
 A_TrayMenu.Add("Open Firefox Profile", OpenFirefox)
 A_TrayMenu.Add()
-A_TrayMenu.Add("Open Firefox Profile", OpenBriefing)
+A_TrayMenu.Add("Open Daily Briefing", OpenBriefing)
 
 GenerateRandom(*) {
   A_Clipboard := Random(0, 32767)
